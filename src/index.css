@@ -1,0 +1,768 @@
+@charset "UTF-8";
+
+:root {
+  --color-blaze: #FE6807;
+  --color-blaze-light: #FFF0E6;
+  --color-blaze-hover: #E55700;
+  --color-blaze-glow: rgba(254, 104, 7, 0.25);
+  --color-vampire: #090808;
+  --color-vampire-muted: #1A1919;
+  --color-white: #fefef8;
+  --color-canvas: #fefef8;
+  --color-gray-50: #FAFAFA;
+  --color-gray-100: #F2F2F7;
+  --color-gray-200: #E5E5EA;
+  --color-gray-300: #D1D1D6;
+  --color-gray-400: #AEAEB2;
+  --color-gray-500: #8E8E93;
+  --color-gray-600: #636366;
+  --color-success: #34C759;
+  --color-danger: #FF3B30;
+  
+  --font-family: "Pretendard", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+  
+  --shadow-sm: 0 1px 4px rgba(9, 8, 8, 0.03);
+  --shadow-md: 0 4px 12px rgba(9, 8, 8, 0.05);
+  --shadow-lg: 0 8px 24px rgba(9, 8, 8, 0.08);
+  --shadow-orange: 0 10px 25px rgba(254, 104, 7, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.hide-scrollbar,
+.no-scrollbar {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+.hide-scrollbar::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-canvas);
+  font-family: var(--font-family);
+  color: var(--color-vampire);
+  overflow-x: hidden;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px 0;
+  margin: 0;
+  background-color: #0B0B0E;
+}
+
+/* Device Wrapper for Exhibition / Desktop view */
+.app-viewport-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.app-viewport-wrapper.fullscreen-active {
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+}
+
+/* iPhone 18 Pro Showcase Frame (Sleek Titanium, Slim Bezel, 19.5:9 ratio) */
+.iphone-frame {
+  position: relative;
+  width: 393px;
+  height: 852px;
+  background-color: var(--color-white);
+  border-radius: 54px;
+  box-shadow: 
+    0 30px 80px rgba(0, 0, 0, 0.55),
+    0 0 0 4px #1A1A1D,
+    0 0 0 10px #2D2D31,
+    0 0 0 11.5px #151517;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.iphone-frame.dark-theme {
+  background-color: #0E0E11;
+  color: #FFFFFF;
+  box-shadow: 
+    0 30px 80px rgba(0, 0, 0, 0.75),
+    0 0 0 4px #121214,
+    0 0 0 10px #242428,
+    0 0 0 11.5px #0E0E10;
+}
+
+.iphone-frame.dark-theme .screen-content {
+  background-color: #0E0E11;
+}
+
+/* Completely hide and eliminate any injected Netlify badge */
+#netlify-badge,
+.netlify-badge,
+[id*="netlify" i],
+[class*="netlify" i],
+a[href*="netlify.com" i],
+img[alt*="Netlify" i],
+div:has(> a[href*="netlify.com" i]),
+iframe[src*="netlify" i],
+div[style*="z-index: 1000000"],
+div[style*="z-index: 2147483647"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  top: -99999px !important;
+  left: -99999px !important;
+  width: 0 !important;
+  height: 0 !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(100%) !important;
+  z-index: -99999 !important;
+}
+
+/* Direct Fullscreen on Actual Mobile Phones or iOS Standalone Web App */
+@media (max-width: 600px), (display-mode: standalone) {
+  html, body {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    width: 100% !important;
+    width: 100vw !important;
+    height: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+  }
+
+  #root {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    width: 100% !important;
+    width: 100vw !important;
+    height: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    background: transparent !important;
+  }
+
+  .app-viewport-wrapper {
+    width: 100% !important;
+    width: 100vw !important;
+    height: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+  }
+
+  .demo-controller-bar {
+    display: none !important;
+  }
+
+  .dynamic-island {
+    display: none !important;
+  }
+
+  .phone-status-bar {
+    display: none !important;
+  }
+
+  .home-indicator {
+    display: none !important;
+  }
+
+  .iphone-frame {
+    width: 100% !important;
+    width: 100vw !important;
+    height: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-width: 100vw !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: transparent !important;
+  }
+
+  .screen-content {
+    padding-top: 0 !important;
+    height: 100% !important;
+    height: 100dvh !important;
+    background: transparent !important;
+  }
+}
+
+.iphone-frame.fullscreen-mode {
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.iphone-frame.fullscreen-mode .phone-status-bar,
+.iphone-frame.fullscreen-mode .dynamic-island,
+.iphone-frame.fullscreen-mode .home-indicator {
+  display: none !important;
+}
+
+/* Dynamic Island (Pill Cutout) */
+.dynamic-island {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 122px;
+  height: 34px;
+  background-color: #000000;
+  border-radius: 20px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+.dynamic-island-lens {
+  width: 11px;
+  height: 11px;
+  background: radial-gradient(circle, #1a2a40 30%, #0d121c 70%);
+  border-radius: 50%;
+  border: 1px solid #2d3748;
+}
+
+.dynamic-island-sensor {
+  width: 8px;
+  height: 8px;
+  background: #111111;
+  border-radius: 50%;
+}
+
+/* Status Bar */
+.phone-status-bar {
+  height: 48px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 26px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-vampire);
+  z-index: 900;
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.phone-status-bar.dark-content {
+  color: var(--color-white);
+}
+
+.home-indicator {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 134px;
+  height: 5px;
+  background-color: var(--color-vampire);
+  border-radius: 10px;
+  opacity: 0.8;
+  z-index: 999;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.home-indicator::after {
+  content: '';
+  position: absolute;
+  top: -14px;
+  bottom: -14px;
+  left: -24px;
+  right: -24px;
+  cursor: pointer;
+}
+
+.home-indicator:hover {
+  opacity: 1;
+  transform: translateX(-50%) scaleY(1.3);
+}
+
+.home-indicator:active {
+  transform: translateX(-50%) scale(0.95);
+}
+
+.home-indicator.white {
+  background-color: var(--color-white);
+}
+
+/* Screen Container */
+.screen-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: var(--color-canvas);
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.screen-content::-webkit-scrollbar {
+  display: none;
+}
+
+/* Top Exhibition Demo Bar */
+.demo-controller-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  max-width: 680px;
+  margin-bottom: 14px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  border-radius: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.demo-chip {
+  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #DDD;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.demo-chip:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #FFF;
+}
+
+.demo-chip.active {
+  background: var(--color-blaze);
+  color: #FFF;
+  border-color: var(--color-blaze);
+  box-shadow: 0 4px 12px rgba(254, 104, 7, 0.4);
+}
+
+/* Reusable Interactive Components matching Figma */
+.btn-primary-orange {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--color-blaze);
+  color: var(--color-white);
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 16px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-orange);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%;
+}
+
+.btn-primary-orange:active {
+  transform: scale(0.98);
+  background-color: var(--color-blaze-hover);
+}
+
+.btn-primary-black {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--color-vampire);
+  color: var(--color-white);
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 16px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%;
+}
+
+.btn-primary-black:active {
+  transform: scale(0.98);
+  background-color: var(--color-vampire-muted);
+}
+
+.btn-secondary-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--color-white);
+  color: var(--color-vampire);
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 14px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: none;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.btn-secondary-white:active {
+  background-color: var(--color-gray-50);
+  border-color: var(--color-gray-300);
+}
+
+/* Custom Segmented Battery Indicator */
+.segmented-battery {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.battery-segment {
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  background-color: var(--color-gray-200);
+  transition: background-color 0.3s ease;
+}
+
+.battery-segment.active-green {
+  background-color: #34C759;
+}
+
+.battery-segment.active-orange {
+  background-color: var(--color-blaze);
+}
+
+.battery-segment.active-red {
+  background-color: var(--color-danger);
+}
+
+/* Toggle Switch matching Figma */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 28px;
+  cursor: pointer;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--color-gray-200);
+  border-radius: 34px;
+  transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input:checked + .toggle-slider {
+  background-color: var(--color-blaze);
+}
+
+input:checked + .toggle-slider:before {
+  transform: translateX(20px);
+}
+
+/* AI Laser Scanning Line Animation */
+@keyframes scanSweep {
+  0% {
+    top: 10%;
+    opacity: 0.8;
+  }
+  50% {
+    top: 85%;
+    opacity: 1;
+  }
+  100% {
+    top: 10%;
+    opacity: 0.8;
+  }
+}
+
+.ai-scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #FE6807 20%, #FFA25B 50%, #FE6807 80%, transparent);
+  box-shadow: 0 0 18px 4px rgba(254, 104, 7, 0.7), 0 0 4px #FE6807;
+  animation: scanSweep 2.4s ease-in-out infinite;
+  z-index: 15;
+}
+
+.ai-scan-glow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: linear-gradient(180deg, rgba(254, 104, 7, 0.25) 0%, transparent 100%);
+  animation: scanSweep 2.4s ease-in-out infinite;
+  z-index: 14;
+  pointer-events: none;
+}
+
+/* Radar Pulse Animation */
+@keyframes radarPulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.radar-ping {
+  position: absolute;
+  border-radius: 50%;
+  background-color: rgba(254, 104, 7, 0.3);
+  animation: radarPulse 2s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+}
+
+/* Splash Screen Top-to-Bottom Brand Motion */
+@keyframes slideDownFade {
+  0% {
+    transform: translateY(-28px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-down {
+  animation: slideDownFade 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* iOS App Icon Tap Glow */
+@keyframes iconAttention {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 8px 24px rgba(254, 104, 7, 0.5);
+  }
+}
+
+.app-icon-attention {
+  animation: iconAttention 2.4s ease-in-out infinite;
+}
+
+/* Speedometer needle smooth transition */
+.smooth-meter {
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* App Toast Notification */
+@keyframes toastSlideDown {
+  0% {
+    transform: translate(-50%, -100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
+.app-toast-banner {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: 24px;
+  background-color: rgba(9, 8, 8, 0.92);
+  color: #FFFFFF;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  animation: toastSlideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+  max-width: 90%;
+  white-space: nowrap;
+}
+
+.app-toast-banner.light {
+  background-color: rgba(254, 254, 248, 0.95);
+  color: #090808;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Dynamic Entrance Motions */
+@keyframes textMotionEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.94);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.motion-title-bounce {
+  animation: textMotionEntrance 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes successPopMotion {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) translateY(12px);
+  }
+  50% {
+    transform: scale(1.08) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.motion-success-pop {
+  animation: successPopMotion 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes failShakeMotion {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px) rotate(-1.5deg);
+  }
+  70% {
+    transform: translateY(1px) rotate(1.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+}
+
+.motion-fail-shake {
+  animation: failShakeMotion 0.65s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* Light & Smooth Fade In (Pure & Gentle) */
+@keyframes lightFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.motion-fade-in {
+  animation: lightFadeIn 0.45s ease-out forwards;
+}
+
+/* Staggered Fade In for step-by-step sequential appearance */
+.motion-stagger-1 {
+  animation: lightFadeIn 0.45s ease-out 0.08s both;
+}
+.motion-stagger-2 {
+  animation: lightFadeIn 0.45s ease-out 0.28s both;
+}
+.motion-stagger-3 {
+  animation: lightFadeIn 0.45s ease-out 0.52s both;
+}
+
+

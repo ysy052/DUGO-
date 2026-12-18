@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>두고 DUGO - 캠퍼스 스마트 모빌리티</title>
+    
+    <!-- PWA & Mobile Web App Settings -->
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#fefef8" id="meta-theme-color" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="DUGO" />
+    <link rel="icon" type="image/png" href="./assets/dugo-app-icon-192.png" />
+    <link rel="apple-touch-icon" href="./assets/dugo-app-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/dugo-app-icon-180.png" />
+    <link rel="apple-touch-icon" sizes="512x512" href="./assets/dugo-app-icon-512.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Inter & Pretendard font for pristine typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    
+    <script>
+      // Immediately eradicate any Netlify badge or watermark
+      (function() {
+        const killBadges = () => {
+          document.querySelectorAll('#netlify-badge, .netlify-badge, [id*="netlify" i], [class*="netlify" i], a[href*="netlify.com" i], img[alt*="Netlify" i]').forEach(el => {
+            const container = el.closest('div[style*="fixed"], div[style*="absolute"]');
+            if (container && container !== document.body && container !== document.getElementById('root')) {
+              container.remove();
+            } else {
+              el.remove();
+            }
+          });
+        };
+        const obs = new MutationObserver(killBadges);
+        obs.observe(document.documentElement, { childList: true, subtree: true });
+        window.addEventListener('DOMContentLoaded', killBadges);
+        window.addEventListener('load', killBadges);
+        setInterval(killBadges, 150);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
